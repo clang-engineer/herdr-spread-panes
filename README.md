@@ -2,6 +2,8 @@
 
 Bring tmux's **focused-pane spreading** to [Herdr](https://herdr.dev/): press `prefix+E` to balance the nearest uneven row or column, without retiling the whole tab. This is an on-demand action, not automatic resizing on split or close. See [what differs from tmux](#which-panes-change) for the geometry limits.
 
+**Balance locally, not globally.** Unlike whole-tab equalization, this action starts at the focused pane and balances only the nearest uneven row or column. Repeated invocations can move outward through the split tree, leaving unrelated splits untouched. No layout picker or automatic resizing is needed.
+
 ## Install
 
 Requires Herdr 0.9.0+ and Node.js on `PATH` in the Herdr server environment (macOS or Linux).
