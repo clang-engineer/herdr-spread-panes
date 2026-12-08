@@ -28,6 +28,8 @@ Then run `herdr server reload-config`. With the default prefix, press **Ctrl+b**
 
 ## Which panes change?
 
+Only the current tab's pane layout is affected. Herdr's native sidebar is outside the split tree and keeps its width. A regular terminal pane used as a custom sidebar is not excluded.
+
 Start at the focused pane's nearest split. Spread its row or column if uneven; otherwise climb toward the tab root until an uneven group is found. Stop after adjusting that group. A perpendicular subtree counts as one row/column slot; its internal splits are untouched. For example:
 
 - `a | (b | c)`: spread the three columns to equal shares, whichever pane is focused.
