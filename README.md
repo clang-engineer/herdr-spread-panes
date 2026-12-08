@@ -4,6 +4,8 @@ Bring tmux's **focused-pane spreading** to [Herdr](https://herdr.dev/): press `p
 
 **Balance locally, not globally.** Unlike whole-tab equalization, this action starts at the focused pane and balances only the nearest uneven row or column. Repeated invocations can move outward through the split tree, leaving unrelated splits untouched. No layout picker or automatic resizing is needed.
 
+**Goal: faithful tmux-style pane spreading for Herdr.** This plugin aims to reproduce tmux's `select-layout -E` behavior as faithfully as Herdr's layout model allows. See [geometry limits](#which-panes-change) for current differences.
+
 ## Install
 
 Requires Herdr 0.9.0+ and Node.js on `PATH` in the Herdr server environment (macOS or Linux).
