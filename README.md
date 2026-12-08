@@ -1,0 +1,47 @@
+# herdr-spread-panes
+
+On-demand, focused-pane equalization for [Herdr](https://herdr.dev/), modeled on tmux's `select-layout -E`. It does **not** automatically rebalance panes when splitting or closing them.
+
+## Install
+
+Requires Herdr 0.9.0+ and Node.js on `PATH` in the Herdr server environment (macOS or Linux).
+
+```sh
+herdr plugin install clang-engineer/herdr-spread-panes
+```
+
+Bind the action in `~/.config/herdr/config.toml`:
+
+```toml
+[[keys.command]]
+key = "prefix+shift+e"
+type = "plugin_action"
+command = "clang-engineer.spread-panes.spread"
+description = "spread adjacent panes"
+```
+
+Then run `herdr server reload-config`. With the default prefix, press **Ctrl+b**, then **Shift+E**. The action also works through `herdr plugin action invoke spread --plugin clang-engineer.spread-panes`.
+
+## Which panes change?
+
+Start at the focused pane's nearest split. Spread its row or column if uneven; otherwise climb toward the tab root until an uneven group is found. Stop after adjusting that group. A perpendicular subtree counts as one row/column slot; its internal splits are untouched. For example:
+
+- `a | (b | c)`: spread the three columns to equal shares, whichever pane is focused.
+- `(a / b) | c`, focused `a`: first balance `a / b`; leave the outer columns alone if that changes the layout.
+- The same layout with `a / b` already balanced: balance the outer columns instead.
+
+Herdr stores binary splits, while tmux can store several children in one split cell. Contiguous same-axis splits are treated as one group. The action changes only split ratios, never pane IDs, processes, or layout orientation.
+
+This matches tmux's *focused-group selection*, not every detail of its geometry. tmux distributes leftover cells after each child's minimum size; Herdr applies its own minimum sizes and cell rounding. Very small terminals may therefore produce different pixel sizes or prevent an adjustment. If layout changes concurrently between export and updates, the API cannot apply all ratios atomically; a failure reports how many updates succeeded.
+
+## Development
+
+```sh
+node --test tests/*.test.mjs
+```
+
+The tests cover focused group selection, multi-column weighting, perpendicular split preservation, and partial API failures. No dependencies beyond Node.js are required.
+
+## License
+
+MIT

@@ -1,0 +1,11 @@
+id = "clang-engineer.spread-panes"
+name = "Spread panes"
+version = "1.0.0"
+min_herdr_version = "0.9.0"
+description = "Spread the nearest uneven group of panes around the focused pane."
+platforms = ["linux", "macos"]
+
+[[actions]]
+id = "spread"
+title = "Spread adjacent panes"
+command = ["node", "spread.mjs"]
