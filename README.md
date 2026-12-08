@@ -51,6 +51,21 @@ Before                 First prefix+E         Second prefix+E
 
 `*` marks the focused pane. The first invocation balances A and B without resizing C. The second skips the already balanced inner split and balances the outer columns, preserving the inner split.
 
+The same behavior applies with the axes reversed (A and B side by side):
+
+```text
+Before                 First prefix+E         Second prefix+E
++----------+------+    +--------+--------+    +--------+--------+
+| A*       | B    |    | A*     | B      |    | A*     | B      |
+|          |      |    |        |        |    |        |        |
+|          |      |    |        |        |    +--------+--------+
++----------+------+    +--------+--------+    | C               |
+| C               |    | C               |    |                 |
++-----------------+    +-----------------+    +-----------------+
+```
+
+The first invocation balances the columns A and B; the second balances the outer rows without changing the inner column split.
+
 ## Development
 
 ```sh
