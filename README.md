@@ -1,6 +1,6 @@
-# herdr-spread-panes
+# herdr-spread-panes — tmux `prefix+E` for Herdr
 
-On-demand, focused-pane equalization for [Herdr](https://herdr.dev/), modeled on tmux's `select-layout -E`. It does **not** automatically rebalance panes when splitting or closing them.
+Bring tmux's **focused-pane spreading** to [Herdr](https://herdr.dev/): press `prefix+E` to balance the nearest uneven row or column, without retiling the whole tab. This is an on-demand action, not automatic resizing on split or close. See [what differs from tmux](#which-panes-change) for the geometry limits.
 
 ## Install
 
