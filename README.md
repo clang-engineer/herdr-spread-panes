@@ -34,6 +34,23 @@ Herdr stores binary splits, while tmux can store several children in one split c
 
 This matches tmux's *focused-group selection*, not every detail of its geometry. tmux distributes leftover cells after each child's minimum size; Herdr applies its own minimum sizes and cell rounding. Very small terminals may therefore produce different pixel sizes or prevent an adjustment. If layout changes concurrently between export and updates, the API cannot apply all ratios atomically; a failure reports how many updates succeeded.
 
+### Focused spreading in action
+
+With pane A focused, each invocation balances the nearest uneven group:
+
+```text
+Before                 First prefix+E         Second prefix+E
++-----------+-----+    +-----------+-----+    +--------+--------+
+| A*        |     |    | A*        |     |    | A*     |        |
+|           |     |    |           |     |    |        |        |
+|           | C   |    +-----------+ C   |    +--------+ C      |
++-----------+     |    | B         |     |    | B      |        |
+| B         |     |    |           |     |    |        |        |
++-----------+-----+    +-----------+-----+    +--------+--------+
+```
+
+`*` marks the focused pane. The first invocation balances A and B without resizing C. The second skips the already balanced inner split and balances the outer columns, preserving the inner split.
+
 ## Development
 
 ```sh
